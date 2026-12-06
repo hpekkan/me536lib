@@ -43,10 +43,3 @@ help(ml.GridSearch)      # tek fonksiyonun ayrıntısı
 | Graf arama, MST, minimax | `Dijkstra`, `BellmanFord`, `FloydWarshall`, `Prim`, `Kruskal`, `Minimax` |
 | Ödevler | `FaceOn`, `LoseInHighD`, `Halo`, `SortPoints` |
 
-## Notlar
-
-- Repo **public** olmalı; private repodan raw indirme çalışmaz.
-- Izgara kuralı (slaytlardaki gibi): hücreler (satır, sütun), 1'den başlar; hareket sırası 6'dan başlayıp saat yönünün tersine: aşağı, sağ, yukarı, sol. Başka sıra için `moves=ml.MOVES_CW12` ya da kendi listen.
-- Çok gürültülü odada (gürültü ≈ 10) eşiği elle ver: `ml.RoomEval(Room, thr=20)`.
-- `SubspaceClustering` temiz ya da çok az gürültülü veride güvenilir.
-- `Norms` hem sıfır olmayan eleman sayısını (standart l0) hem de sıfır sayısını (slayttaki tanım) verir.
