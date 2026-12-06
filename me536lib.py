@@ -4,9 +4,9 @@ me536lib: ME536 (Design of Intelligent Machines) helper library, Weeks 3-9.
 Colab:
     !wget -q -O me536lib.py https://raw.githubusercontent.com/hpekkan/me536lib/main/me536lib.py
     import me536lib as ml
-    ml.Guide()                  # Türkçe kullanım rehberi (konular, örnekler)
-    ml.Example('GridSearch')    # bir fonksiyonun açıklaması + örnek kodu (run=True çalıştırır)
-    ml.Find('laplas')           # kelimeyle fonksiyon ara
+    ml.Guide()                  # usage guide: conventions, topics, examples
+    ml.Example('GridSearch')    # what a function does + example code (run=True runs it)
+    ml.Find('laplacian')        # search functions by a word
     ml.Index()                  # every function grouped by topic (one line each)
     help(ml.SortPoints)         # details of one function
 
@@ -2218,492 +2218,495 @@ def Halo(S = "Almost Over", d = 33):
     return RES, [h1, h2, d1, d2]
 
 
-# ============================================================ built-in guide (Turkish) with runnable examples
+# ============================================================ built-in guide with runnable examples
 _GUIDE_INTRO = """
-ME536 KÜTÜPHANE REHBERİ
-=======================
-Kurallar:
-  * Veri matrisinde her SÜTUN bir noktadır: X.shape = (boyut d, nokta sayısı n).
-  * Sonuçlar döndürülür; ekrana basmak için print(...) ya da ml.Show(M, 'isim') kullan.
-  * text2mat ve GetARoom kullanan örnekler için önce ders dosyalarını indir:
+ME536 LIBRARY GUIDE
+===================
+Conventions:
+  * Every COLUMN of a data matrix is one point: X.shape = (dimension d, number of points n).
+  * Functions return results; print them with print(...) or show a matrix with ml.Show(M, 'name').
+  * Examples that use text2mat or GetARoom need the course files first:
       !wget -q https://raw.githubusercontent.com/bugrakoku/bug_python_utils/main/bug_numpy_utils.py
       !wget -q https://raw.githubusercontent.com/bugrakoku/bug_python_utils/main/me536utils_getAroom.py
 
-En çok kullanılanlar:
-  ml.Guide()                 -> bu sayfa
-  ml.Guide('graf')           -> bir konunun rehberi (konular aşağıda)
-  ml.Example('GridSearch')   -> bir fonksiyonun açıklaması + kopyalanabilir örnek kodu
-  ml.Example('GridSearch', run=True)  -> örneği çalıştırır, çıktıyı gösterir
-  ml.Find('kesilecek')       -> açıklamasında bu kelime geçen fonksiyonları bulur
-  ml.Index()                 -> bütün fonksiyonlar, tek satırlık İngilizce açıklamayla
+Most useful calls:
+  ml.Guide()                 -> this page
+  ml.Guide('graph')          -> one topic: every function with description + example
+  ml.Example('GridSearch')   -> what a function does + copy-paste example
+  ml.Example('GridSearch', run=True)  -> also runs the example and shows the output
+  ml.Find('cut')             -> functions whose name or description contains the word
+  ml.Index()                 -> one-line list of every function
 
-Konular (ml.Guide('...') ile aç):
-  'temel'    : baz değişimi, Ax=b, rank, uzaylar, izdüşüm, normlar
-  'altuzay'  : bağımsız/ayrık/tümleyen, asal açılar, rank(AB)
-  'svd'      : SVD, rank tahmini, rank-k yaklaşım, PCA, pinv
-  'cur'      : CUR, eksik veri doldurma, SVD536/CUR536
-  'yazi'     : yüksek boyuttan yazı okuma, yükselt/geri getir/hizala, italik kontrolü
-  'graf'     : benzerlik, sigmoid, Laplasyan, Fiedler, SIM
-  'kume'     : k-means, kNN, hiyerarşik, DBSCAN, spektral, metrikler
-  'ransac'   : RANSAC, doğru/düzlem, oda (RoomEval)
-  'arama'    : ızgarada BFS/DFS/UCS/A*, Dijkstra, MST, minimax
-  'odev'     : FaceOn, LoseInHighD, Halo, SortPoints
+Topics (open with ml.Guide('...')):
+  'basics'     : change of basis, Ax = b, rank, fundamental spaces, projection, norms
+  'subspace'   : independent / disjoint / complementary, principal angles, rank(AB)
+  'svd'        : SVD, rank estimation, rank-k approximation, PCA, LDA, pseudo-inverse
+  'cur'        : CUR, filling missing data, SVD536 / CUR536
+  'text'       : reading text hidden in high-D data, lift / recover / align, italic check
+  'graph'      : similarity, sigmoid, Laplacian, Fiedler, SIM
+  'cluster'    : k-means, kNN, hierarchical, DBSCAN, spectral, metrics
+  'ransac'     : RANSAC, line / plane fitting, rooms (RoomEval)
+  'search'     : grid BFS / DFS / UCS / A*, Dijkstra, MST, minimax
+  'assignment' : FaceOn, LoseInHighD, Halo, SortPoints
 """
 
 _GUIDE_TOPICS = {
-    'temel': ['ChangeOfBasis', 'SolveInfo', 'SingularValuesOfSymbolic', 'Spaces', 'ProjMatrix', 'ProjectOnto',
-              'Reflect', 'GramSchmidt', 'QRBasis', 'Householder', 'IsOrthonormal', 'OuterSum', 'Norms',
-              'CompareNorms', 'MatNorms', 'Show', 'Plot2D', 'Plot3D', 'LoadNpy'],
-    'altuzay': ['Basis', 'SubspaceRelation', 'PrincipalAngles', 'Intersection', 'RemovePrincipalDirection',
-                'RandomRankMatrix', 'RankProductBounds', 'RankProductSim'],
+    'basics': ['ChangeOfBasis', 'SolveInfo', 'SingularValuesOfSymbolic', 'Spaces', 'ProjMatrix', 'ProjectOnto',
+               'Reflect', 'GramSchmidt', 'QRBasis', 'Householder', 'IsOrthonormal', 'OuterSum', 'Norms',
+               'CompareNorms', 'MatNorms', 'Show', 'Plot2D', 'Plot3D', 'LoadNpy'],
+    'subspace': ['Basis', 'SubspaceRelation', 'PrincipalAngles', 'Intersection', 'RemovePrincipalDirection',
+                 'RandomRankMatrix', 'RankProductBounds', 'RankProductSim'],
     'svd': ['ZeroMean', 'SVDk', 'Coords', 'SVDInfo', 'PlotSV', 'EnergyRank', 'RankGap', 'RankThreshold',
             'RankKnownNoise', 'SVDvsEig', 'ConditionNumber', 'PseudoInverse', 'LeastSquares', 'PCA', 'LDA',
             'Normalize', 'Mahalanobis', 'CircleInHighD', 'PlanePoints'],
     'cur': ['CURExact', 'CUR', 'CUR536', 'CURFill', 'SVD536'],
-    'yazi': ['ReadText', 'ToPlane', 'GridAngle', 'Lift', 'Recover', 'Procrustes', 'MapCheck'],
-    'graf': ['AdjFromEdges', 'DegreeMatrix', 'IncidenceMatrix', 'Laplacian', 'CountComponents', 'Fiedler',
-             'CutEdges', 'ConnectedGroups', 'Sigmoid', 'PairDist2', 'SimilarityMatrix', 'SimilarityGraph',
-             'IdealSimilarity', 'SIM', 'SubspaceClustering'],
-    'kume': ['KMeansTrace', 'KMeans536', 'KNN', 'Agglomerative', 'Dendrogram', 'DBSCAN536', 'SpectralClustering',
-             'MatchLabels', 'ConfusionMetrics', 'MetricsFromCounts'],
+    'text': ['ReadText', 'ToPlane', 'GridAngle', 'Lift', 'Recover', 'Procrustes', 'MapCheck'],
+    'graph': ['AdjFromEdges', 'DegreeMatrix', 'IncidenceMatrix', 'Laplacian', 'CountComponents', 'Fiedler',
+              'CutEdges', 'ConnectedGroups', 'Sigmoid', 'PairDist2', 'SimilarityMatrix', 'SimilarityGraph',
+              'IdealSimilarity', 'SIM', 'SubspaceClustering'],
+    'cluster': ['KMeansTrace', 'KMeans536', 'KNN', 'Agglomerative', 'Dendrogram', 'DBSCAN536', 'SpectralClustering',
+                'MatchLabels', 'ConfusionMetrics', 'MetricsFromCounts'],
     'ransac': ['RansacN', 'Ransac', 'FitLine', 'FitPlane', 'RansacLine', 'RansacPlane', 'ExtractPlanes', 'RoomEval'],
-    'arama': ['MakeGrid', 'ShowGrid', 'GridNeighbors', 'GridSearch', 'Dijkstra', 'BellmanFord', 'FloydWarshall',
-              'Prim', 'Kruskal', 'Minimax'],
-    'odev': ['FaceOn', 'LoseInHighD', 'Halo', 'SortPoints', 'ColorizeChars'],
+    'search': ['MakeGrid', 'ShowGrid', 'GridNeighbors', 'GridSearch', 'Dijkstra', 'BellmanFord', 'FloydWarshall',
+               'Prim', 'Kruskal', 'Minimax'],
+    'assignment': ['FaceOn', 'LoseInHighD', 'Halo', 'SortPoints', 'ColorizeChars'],
 }
+_TOPIC_ALIASES = {'temel': 'basics', 'altuzay': 'subspace', 'yazi': 'text', 'graf': 'graph', 'kume': 'cluster',
+                  'arama': 'search', 'odev': 'assignment', 'graphs': 'graph', 'clustering': 'cluster',
+                  'assignments': 'assignment', 'basic': 'basics', 'subspaces': 'subspace'}
 
-# name: (açıklama, örnek kod)
+# name: (description, example code)
 _EXAMPLES = {
-# ---------------------------------------------------------------- temel
-'ChangeOfBasis': ("""Bir vektörü verilen bazda yazar: B c = v çözülür (B'nin sütunları baz vektörleri).
-Girdi: B (baz vektörleri sütunlarda), v (vektör ya da sütunları noktalar olan matris). Çıktı: koordinatlar c.""",
-"""B = [[1, 0], [3, 2]]          # b1 = [1, 3], b2 = [0, 2] SÜTUNLARDA
+# ---------------------------------------------------------------- basics
+'ChangeOfBasis': ("""Writes a vector in a given basis: solves B c = v (basis vectors are the COLUMNS of B).
+Input: B, v (a vector, or a matrix whose columns are points). Output: coordinates c.""",
+"""B = [[1, 0], [3, 2]]          # b1 = [1, 3], b2 = [0, 2] as COLUMNS
 v = [4, 18]
 c = ml.ChangeOfBasis(B, v)
 print('x, y =', c)              # [4. 3.]"""),
-'SolveInfo': ("""A x = b sistemi: tek çözüm / sonsuz çözüm / çözüm yok? rank(A) ve rank([A|b]) karşılaştırılır.
-Çıktı sözlüğü: 'case' ('unique' | 'infinite' | 'none'), ranklar, serbest parametre sayısı, pinv çözümü, artık.""",
+'SolveInfo': ("""A x = b: unique / infinitely many / no solution? Compares rank(A) with rank([A|b]).
+Output dict: 'case' ('unique' | 'infinite' | 'none'), the ranks, number of free parameters, pinv solution, residual.""",
 """A = [[4, 2, 3], [14, 7, 4], [0, 0, 2]]
 info = ml.SolveInfo(A, [11, 6, 10])
 print(info['case'], '| rank(A) =', info['rank(A)'], '| rank([A|b]) =', info['rank([A|b])'])"""),
-'SingularValuesOfSymbolic': ("""'Hangi a değerinde matris tekil olur?' sorusu: f(a) matrisi döndüren fonksiyon, değerleri tek tek dener.
-Çıktı: [(a, determinant, rank), ...]. det = 0 olanlar aranan değerler.""",
+'SingularValuesOfSymbolic': ("""'For which a is the matrix singular?': f(a) returns the matrix, the values are tried one by one.
+Output: [(a, determinant, rank), ...]. Entries with det = 0 are the answer.""",
 """f = lambda a: [[4, 2, 3], [14, a, 4], [0, 0, 1]]
-sonuc = ml.SingularValuesOfSymbolic(f, range(0, 15))
-print([a for a, det, r in sonuc if abs(det) < 1e-9])     # [7]"""),
-'Spaces': ("""Dört temel uzay: rank, dim C(M) = dim R(M) = rank, dim N(M) = n - rank, dim N(M^T) = m - rank ve ortonormal bazları.
-Bilgi: N(M) satır uzayına diktir; N(M^T) sütun uzayına diktir.""",
+res = ml.SingularValuesOfSymbolic(f, range(0, 15))
+print([a for a, det, r in res if abs(det) < 1e-9])     # [7]"""),
+'Spaces': ("""The four fundamental subspaces: rank, dim C(M) = dim R(M) = rank, dim N(M) = n - rank, dim N(M^T) = m - rank,
+and an orthonormal basis of each. Facts: N(M) is orthogonal to the row space; N(M^T) to the column space.""",
 """M = np.outer([3, 2, 1, 1, 2, 3], [5, 4, 0, 4, 5, 6])
 sp = ml.Spaces(M)
-print('rank', sp['rank'], '| dim N(M)', sp['dim N(M)'], '| sıfır uzayı bazı şekli', sp['null'].shape)"""),
-'ProjMatrix': ("""A'nın sütun uzayına dik izdüşüm matrisi P = A (A^T A)^-1 A^T. Tek vektör için P = b b^T / (b^T b).
-Özellik: P @ P = P, P^T = P.""",
+print('rank', sp['rank'], '| dim N(M)', sp['dim N(M)'], '| null space basis shape', sp['null'].shape)"""),
+'ProjMatrix': ("""Orthogonal projection matrix onto the column space of A: P = A (A^T A)^-1 A^T. For one vector b: P = b b^T / (b^T b).
+Properties: P @ P = P, P^T = P.""",
 """P = ml.ProjMatrix([1, 3])
 ml.Show(P, 'P')                 # [[0.1 0.3] [0.3 0.9]]
 print('P@P = P ?', np.allclose(P @ P, P))"""),
-'ProjectOnto': ("""M'nin sütunlarını span(A)'ya izdüşürür. Çıktı: (izdüşmüş noktalar P M, A sütunlarına göre katsayılar, dik artık).""",
+'ProjectOnto': ("""Projects the columns of M onto span(A). Output: (projected points P M, coefficients w.r.t. the columns of A, orthogonal residual).""",
 """M = np.array([[10, 5, 20, 15, 25], [10, 25, 30, 15, 15]], float)
-PM, katsayi, artik = ml.ProjectOnto(M, [1, 3])
-print('5. sütun:', PM[:, 4])    # [ 7. 21.]"""),
-'Reflect': ("""M'nin sütunlarını span(A) üzerinden yansıtır: (2P - I) M.""",
-"""print(ml.Reflect([[1], [0]], [1, 1]).ravel())     # x ekseni noktası y=x doğrusuna göre -> [0, 1]"""),
-'GramSchmidt': ("""Sütunları ortonormal hale getirir (klasik Gram-Schmidt). Çıktı Q, Q^T Q = I.""",
+PM, coef, resid = ml.ProjectOnto(M, [1, 3])
+print('5th column:', PM[:, 4])  # [ 7. 21.]"""),
+'Reflect': ("""Reflects the columns of M across span(A): (2P - I) M.""",
+"""print(ml.Reflect([[1], [0]], [1, 1]).ravel())     # point on the x axis reflected across y = x -> [0, 1]"""),
+'GramSchmidt': ("""Orthonormalizes the columns (classical Gram-Schmidt). Output Q with Q^T Q = I.""",
 """Q = ml.GramSchmidt(np.random.randn(7, 3))
 print('Q^T Q = I ?', np.allclose(Q.T @ Q, np.eye(3)))"""),
-'QRBasis': ("""D = Q R (ekonomik QR). Q: sütun uzayının ortonormal bazı, R: D'nin Q'ya göre koordinatları (üst üçgen).""",
+'QRBasis': ("""D = Q R (economy QR). Q: orthonormal basis of the column space, R: coordinates of D w.r.t. Q (upper triangular).""",
 """D = np.random.randn(3, 2)
 Q, R = ml.QRBasis(D)
 print(Q.shape, R.shape, np.allclose(Q @ R, D))"""),
-'Householder': ("""Householder yansıması H = I - 2 v v^T / (v^T v). Simetrik, ortogonal, kendi tersi (H@H = I), det = -1.
-Kullanım: veriyi bozmadan yüksek boyuta taşıma ve aynı H ile tam geri dönme.""",
+'Householder': ("""Householder reflection H = I - 2 v v^T / (v^T v). Symmetric, orthogonal, its own inverse (H @ H = I), det = -1.
+Use: move data to high D without distortion and come back exactly with the same H.""",
 """H = ml.Householder(np.random.randn(7))
 T = np.random.randn(3, 10)
 T7 = H @ np.vstack([T, np.zeros((4, 10))])        # 3D -> 7D
-print('tam geri dönüş:', np.allclose((H @ T7)[:3], T))"""),
-'IsOrthonormal': ("""Q^T Q = I mi? (sütunlar birim uzunlukta ve birbirine dik mi)""",
+print('exact return:', np.allclose((H @ T7)[:3], T))"""),
+'IsOrthonormal': ("""Is Q^T Q = I? (columns are unit length and mutually perpendicular)""",
 """print(ml.IsOrthonormal(ml.orth(np.random.randn(5, 2))), ml.IsOrthonormal(np.random.randn(5, 2)))"""),
-'OuterSum': ("""M N çarpımını dış çarpımların toplamı olarak yazar: her terim rank-1 matris.""",
-"""terimler, toplam = ml.OuterSum([[3, 5], [1, 1]], [[2, 1], [1, 3]])
-for t in terimler: print(t)
-print('toplam =', toplam)       # [[11 18] [3 4]]"""),
-'Norms': ("""Vektör normları: l1 (mutlak toplam), l2 (öklid), l2^2, linf (en büyük mutlak), l0 (sıfır olmayan sayısı) ve sıfır sayısı.""",
+'OuterSum': ("""Writes M N as a sum of outer products; every term is a rank-1 matrix.""",
+"""terms, total = ml.OuterSum([[3, 5], [1, 1]], [[2, 1], [1, 3]])
+for t in terms: print(t)
+print('sum =', total)           # [[11 18] [3 4]]"""),
+'Norms': ("""Vector norms: l1 (sum of abs), l2 (Euclidean), l2^2, linf (largest abs), l0 (number of non-zeros) and number of zeros.""",
 """print(ml.Norms([3, 4, 0]))"""),
-'CompareNorms': ("""Normları karşılaştırır (=, <, >). Her çift: (vektör1, norm1, vektör2, norm2); norm: 'l1','l2','l2^2','linf','l0'.""",
+'CompareNorms': ("""Compares norms (=, <, >). Each pair: (vector1, norm1, vector2, norm2); norm in 'l1', 'l2', 'l2^2', 'linf', 'l0'.""",
 """v = {'a': [1, 2], 'b': [3, 4], 'f': [1, 1, 5]}
-for satir in ml.CompareNorms(v, [('f', 'linf', 'b', 'l2'), ('b', 'l2', 'a', 'l2^2'), ('b', 'l1', 'b', 'linf')]):
-    print(satir)"""),
-'MatNorms': ("""Matris normları: induced-1 (en büyük sütun toplamı), spektral (sigma_1), induced-inf (en büyük satır toplamı),
-Frobenius, nükleer (sigma toplamı), max eleman, koşul sayısı sigma_max/sigma_min.""",
+for line in ml.CompareNorms(v, [('f', 'linf', 'b', 'l2'), ('b', 'l2', 'a', 'l2^2'), ('b', 'l1', 'b', 'linf')]):
+    print(line)"""),
+'MatNorms': ("""Matrix norms: induced-1 (largest column abs sum), spectral (sigma_1), induced-inf (largest row abs sum),
+Frobenius, nuclear (sum of sigma), max element, condition number sigma_max / sigma_min.""",
 """print(ml.MatNorms([[1, 2], [3, 4]]))"""),
-'Show': ("""Matrisi etiketli tablo olarak gösterir (şekli başlıkta). Büyük matrisin ilk 10 x 8 kısmını gösterir.""",
+'Show': ("""Shows a matrix as a labelled table with its shape in the title. Big matrices show the first 10 x 8 part.""",
 """ml.Show(np.arange(6).reshape(2, 3), 'M', rows=['x', 'y'], cols=['p1', 'p2', 'p3'])"""),
-'Plot2D': ("""İlk iki satırı eşit eksen ölçeğiyle çizer. Mnum = grup boyutları verilirse ardışık grupları renklendirir.""",
+'Plot2D': ("""Plots the first two rows with equal axis scaling. Mnum = group sizes colors consecutive groups.""",
 """X = np.hstack([np.random.randn(2, 20), np.random.randn(2, 20) + 5])
-ml.Plot2D(X, 'iki grup', Mnum=[20, 20])"""),
-'Plot3D': ("""Plotly 3D çizim, eksenler gerçek oranda (italik/eğik görünme yanılgısı olmaz).""",
-"""ml.Plot3D(np.random.randn(3, 100), 'nokta bulutu')"""),
-'LoadNpy': ("""URL'den .npy indirir ve yükler (github '/raw/' linkleri otomatik çevrilir).""",
+ml.Plot2D(X, 'two groups', Mnum=[20, 20])"""),
+'Plot3D': ("""Plotly 3D plot with true axis proportions (no fake 'italic' look from stretched axes).""",
+"""ml.Plot3D(np.random.randn(3, 100), 'point cloud')"""),
+'LoadNpy': ("""Downloads a .npy file from a URL and loads it (github '/raw/' links are converted automatically).""",
 """M = ml.LoadNpy('https://github.com/bugrakoku/data4all/raw/refs/heads/main/test03.npy')
 print(M.shape)"""),
-# ---------------------------------------------------------------- altuzay
-'Basis': ("""Sütun uzayının ortonormal bazı (SVD ile). Sütun sayısı = rank.""",
+# ---------------------------------------------------------------- subspace
+'Basis': ("""Orthonormal basis of the column space (via SVD). Number of columns = rank.""",
 """print(ml.Basis(ml.RandomRankMatrix(5, 20, 2)).shape)      # (5, 2)"""),
-'SubspaceRelation': ("""Alt uzaylar arasındaki ilişki (her biri sütunlarıyla verilir):
-independent = dim(toplam) = boyutların toplamı; disjoint = her ikili sadece 0'da kesişir;
-complementary = bağımsız ve toplam tüm uzayı doldurur; orthogonal = birbirine dik.
-İki alt uzay için ayrıca asal açılar, minimal açı ve gap ||P1 - P2||.""",
+'SubspaceRelation': ("""Relation between subspaces (each given by spanning columns):
+independent = dim(sum) = sum of dims; disjoint = every pair meets only at 0;
+complementary = independent and the sum fills the ambient space; orthogonal = mutually perpendicular.
+For two subspaces it also gives the principal angles, minimal angle and gap ||P1 - P2||.""",
 """B = ml.Basis(np.random.randn(5, 5))
-P = B[:, :3] @ np.random.randn(3, 100)          # 3 boyutlu
-Q = B[:, 3:] @ np.random.randn(2, 80)           # 2 boyutlu
+P = B[:, :3] @ np.random.randn(3, 100)          # 3-dimensional
+Q = B[:, 3:] @ np.random.randn(2, 80)           # 2-dimensional
 r = ml.SubspaceRelation(P, Q, ambient=5)
 print(r['independent'], r['disjoint'], r['complementary'], r['orthogonal'], r['gap ||P1-P2||_2'])"""),
-'PrincipalAngles': ("""İki alt uzay arasındaki asal açılar (derece, küçükten büyüğe) ve asal vektörler.
-Sıfır açı sayısı = kesişimin boyutu; ilk açı = minimal açı.""",
-"""A = np.random.randn(10, 3); B = np.hstack([A[:, [0]], np.random.randn(10, 1)])   # 1 ortak yön
-aci, va, vb = ml.PrincipalAngles(A, B)
-print(aci.round(2))"""),
-'Intersection': ("""İki alt uzayın kesişiminin ortonormal bazı.""",
+'PrincipalAngles': ("""Principal angles between two subspaces (degrees, ascending) and the principal vectors.
+Number of zero angles = dimension of the intersection; the first angle = minimal angle.""",
+"""A = np.random.randn(10, 3); B = np.hstack([A[:, [0]], np.random.randn(10, 1)])   # 1 shared direction
+ang, va, vb = ml.PrincipalAngles(A, B)
+print(ang.round(2))"""),
+'Intersection': ("""Orthonormal basis of the intersection of two subspaces.""",
 """A = np.random.randn(6, 3); B = np.hstack([A[:, [1]], np.random.randn(6, 2)])
-print('kesişim boyutu:', ml.Intersection(A, B).shape[1])"""),
-'RemovePrincipalDirection': ("""Week 5 quiz adımı: en küçük asal açının yönünü A ve B'den çıkar, rank([A B])'yi ver.
-Tekrar çağırarak 'STEP-1'i tekrarla' sorusunu takip et. None = açı kalmadı (belirlenemez).""",
+print('intersection dim:', ml.Intersection(A, B).shape[1])"""),
+'RemovePrincipalDirection': ("""Week 5 quiz step: remove the direction of the smallest principal angle from A and B, return rank([A B]).
+Call it again to follow 'repeat STEP-1'. None = no angle left (cannot be determined).""",
 """S = ml.Basis(np.random.randn(10, 5))
 A = S @ np.random.randn(5, 100)                                   # rank 5
-B = np.hstack([S[:, [0]], np.random.randn(10, 1)]) @ np.random.randn(2, 150)   # rank 2, 1 ortak yön
-for adim in range(3):
+B = np.hstack([S[:, [0]], np.random.randn(10, 1)]) @ np.random.randn(2, 150)   # rank 2, 1 shared direction
+for step in range(3):
     A, B, rc = ml.RemovePrincipalDirection(A, B)
-    print('adım', adim + 1, 'rank(C) =', rc)"""),
-'RandomRankMatrix': ("""Rastgele m x n, rank r matris (iddiaları sayısal test etmek için).""",
+    print('step', step + 1, 'rank(C) =', rc)"""),
+'RandomRankMatrix': ("""Random m x n matrix of rank r (to test claims numerically).""",
 """M = ml.RandomRankMatrix(10, 100, 5)
 print(np.linalg.matrix_rank(M))"""),
 'RankProductBounds': ("""A (m x k, rank rA), B (k x n, rank rB): max(0, rA + rB - k) <= rank(AB) <= min(rA, rB).
-'determined' True ise rank kesin bellidir, değilse 'belirlenemez'.""",
+'determined' True means the rank is fixed, otherwise 'cannot be determined'.""",
 """print(ml.RankProductBounds(rA=3, rB=7, k=7))     # A 5x7, B 7x9"""),
-'RankProductSim': ("""rank(AB)'nin alabileceği değerleri rastgele deneylerle bulur (formülü doğrulamak için).""",
+'RankProductSim': ("""Finds the values rank(AB) can take with random experiments (to check the bounds).""",
 """print(ml.RankProductSim(m=5, k=7, n=9, rA=3, rB=5, trials=300))     # [1, 2, 3]"""),
 # ---------------------------------------------------------------- svd
-'ZeroMean': ("""Her satırın ortalamasını çıkarır (ortalama nokta). SVD/PCA öncesi HER ZAMAN yap. Çıktı: (Xz, mu).""",
+'ZeroMean': ("""Subtracts the mean of every row (the mean point). ALWAYS do this before SVD / PCA. Output: (Xz, mu).""",
 """X = np.random.randn(3, 50) + 10
 Xz, mu = ml.ZeroMean(X)
 print(mu.ravel().round(2), Xz.mean(axis=1).round(10))"""),
-'SVDk': ("""En iyi rank-k yaklaşım (Eckart-Young): U_k S_k V_k^T.""",
+'SVDk': ("""Best rank-k approximation (Eckart-Young): U_k S_k V_k^T.""",
 """M = np.random.randn(6, 8)
 M2 = ml.SVDk(M, 2)
 print(np.linalg.matrix_rank(M2), round(np.linalg.norm(M - M2), 4))"""),
-'Coords': ("""İlk k sol tekil vektöre göre koordinatlar (k x n). center=True ortalamayı çıkarır.
-Çıktı: (C, U_k, tüm tekil değerler, ortalama).""",
+'Coords': ("""Coordinates along the first k left singular vectors (k x n). center=True removes the mean.
+Output: (C, U_k, all singular values, mean).""",
 """X = ml.Lift(np.random.randn(2, 30), 10, shift=5)[0]
 C, Uk, S, mu = ml.Coords(X, 2)
 print(C.shape, S[:4].round(3))"""),
-'SVDInfo': ("""SVD özeti: şekiller, tekil değerler, rank, sigma^2 = eig(M^T M), kümülatif enerji, rank-k hataları
-(Frobenius = sqrt(sigma_{k+1}^2 + ...), spektral = sigma_{k+1}, nükleer = sigma_{k+1} + ...).""",
+'SVDInfo': ("""SVD summary: shapes, singular values, rank, sigma^2 = eig(M^T M), cumulative energy, rank-k errors
+(Frobenius = sqrt(sigma_{k+1}^2 + ...), spectral = sigma_{k+1}, nuclear = sigma_{k+1} + ...).""",
 """info = ml.SVDInfo(ml.RandomRankMatrix(6, 20, 3) + 0.01 * np.random.randn(6, 20), k=3)
 print(info['singular values'].round(3)); print(info['rank-3 error frobenius'])"""),
-'PlotSV': ("""Tekil değerleri (log ölçekte) çizer; matris ya da tekil değer dizisi verilebilir.""",
+'PlotSV': ("""Plots the singular values (log scale); give a matrix or the singular values.""",
 """s = ml.PlotSV(ml.RandomRankMatrix(10, 50, 3) + 0.01 * np.random.randn(10, 50))"""),
-'EnergyRank': ("""Kural: enerjinin (sigma^2 toplamı) keep oranını (ör. %90) tutan en küçük k.""",
+'EnergyRank': ("""Rule of thumb: smallest k that keeps the `keep` fraction (e.g. 90%) of the energy sum(sigma^2).""",
 """print(ml.EnergyRank([10, 5, 1, 0.1], keep=0.9))"""),
-'RankGap': ("""Rank tahmini: ardışık tekil değerler arasındaki en büyük oran s_i / s_{i+1}. skip_first=True ilk boşluğu atlar
-(ortalama çıkarılmamış veride ilk tekil değer çok büyük olur).""",
+'RankGap': ("""Rank estimate: largest ratio s_i / s_{i+1} of consecutive singular values. skip_first=True ignores the first gap
+(without mean removal the first singular value is huge).""",
 """print(ml.RankGap([50, 40, 30, 0.2, 0.1]))        # 3"""),
-'RankThreshold': ("""Gürültü seviyesi bilinmiyorsa rank tahmini (Gavish-Donoho): s > omega(beta) * medyan(s). Çıktı: (rank, eşik).""",
+'RankThreshold': ("""Rank estimate for unknown noise level (Gavish-Donoho): s > omega(beta) * median(s). Output: (rank, threshold).""",
 """Mn = ml.RandomRankMatrix(100, 500, 7) + np.random.randn(100, 500)
 print(ml.RankThreshold(Mn))"""),
-'RankKnownNoise': ("""Gürültü seviyesi nl biliniyorsa: s > 1.1 * nl * (sqrt(n) + sqrt(d)) olanları say.""",
+'RankKnownNoise': ("""Known noise level nl: count s > 1.1 * nl * (sqrt(n) + sqrt(d)).""",
 """Mn = ml.RandomRankMatrix(100, 500, 7) + 0.5 * np.random.randn(100, 500)
 print(ml.RankKnownNoise(Mn, 0.5))"""),
-'SVDvsEig': ("""Özdeğer ve tekil değerleri karşılaştırır. Simetrik matriste tekil = |özdeğer|; genelde FARKLI.""",
+'SVDvsEig': ("""Compares eigenvalues and singular values. For a symmetric matrix singular = |eigen|; in general they DIFFER.""",
 """print(ml.SVDvsEig([[9, 100], [0, 25]]))"""),
-'ConditionNumber': ("""Koşul sayısı sigma_max / sigma_min. Büyükse kötü koşullu (ill-conditioned).""",
+'ConditionNumber': ("""Condition number sigma_max / sigma_min. Large -> ill-conditioned.""",
 """print(ml.ConditionNumber([[1, 1], [1, 1.0001]]))"""),
-'PseudoInverse': ("""Pseudo-inverse A^+ = V S^+ U^T (SVD ile). Kare olmayan ya da tekil matriste de çalışır.""",
+'PseudoInverse': ("""Pseudo-inverse A^+ = V S^+ U^T (via SVD). Works for non-square and singular matrices.""",
 """A = np.random.randn(5, 3)
 print(np.allclose(ml.PseudoInverse(A), np.linalg.pinv(A)))"""),
-'LeastSquares': ("""A x = b için x = A^+ b: aşırı belirli sistemde en küçük kareler, eksik belirli sistemde en küçük normlu çözüm.""",
+'LeastSquares': ("""x = A^+ b for A x = b: least squares if overdetermined, minimum-norm solution if underdetermined.""",
 """A = np.random.randn(6, 2); b = np.random.randn(6)
 print(ml.LeastSquares(A, b))"""),
-'PCA': ("""PCA (SVD ile, ortalama çıkarılarak). Çıktı: (Y k x n skorlar, W d x k yönler, varyanslar, açıklanan oran, ortalama).
-Geri çatma: W @ Y + mu.""",
+'PCA': ("""PCA via SVD (mean removed). Output: (Y k x n scores, W d x k directions, variances, explained ratio, mean).
+Reconstruction: W @ Y + mu.""",
 """X = np.diag([5, 1, 0.1]) @ np.random.randn(3, 200)
-Y, W, var, oran, mu = ml.PCA(X, 2)
-print(oran.round(3))"""),
-'LDA': ("""Fisher LDA (denetimli): sınıfları en iyi ayıran yönler, eig(Sw^-1 Sb). Çıktı: (W, W^T X, özdeğerler, Sw, Sb).""",
+Y, W, var, ratio, mu = ml.PCA(X, 2)
+print(ratio.round(3))"""),
+'LDA': ("""Fisher LDA (supervised): directions that best separate the classes, eig(Sw^-1 Sb). Output: (W, W^T X, eigenvalues, Sw, Sb).""",
 """X = np.hstack([np.random.randn(2, 50), np.random.randn(2, 50) + [[3], [3]]])
 y = np.r_[np.zeros(50), np.ones(50)]
 W, Y, ev, Sw, Sb = ml.LDA(X, y)
 print(W.ravel().round(3))"""),
-'Normalize': ("""Özellik ölçekleme (her SATIR bir özellik): 'z' (ortalama 0, std 1), 'minmax' ([0,1]), 'mean'.""",
+'Normalize': ("""Feature scaling (every ROW is a feature): 'z' (mean 0, std 1), 'minmax' ([0, 1]), 'mean'.""",
 """X = [[26, 71, 28], [1, 0, 0], [0, 0.3, 0.01]]
-Xs, (kaydirma, olcek) = ml.Normalize(X, 'minmax')
+Xs, (shift, scale) = ml.Normalize(X, 'minmax')
 ml.Show(Xs, 'minmax')"""),
-'Mahalanobis': ("""Noktanın kümeye Mahalanobis uzaklığı: sqrt((x-mu)^T Sigma^-1 (x-mu)). Kümenin yayılımını hesaba katar.""",
-"""kume = np.diag([5, 0.5]) @ np.random.randn(2, 500)
-print(ml.Mahalanobis(np.array([[5, 0], [0, 5.]]), kume).round(2))   # (5,0) yakın, (0,5) uzak"""),
-'CircleInHighD': ("""R^d içine gömülmüş çember noktaları (Week 6 alıştırması).""",
+'Mahalanobis': ("""Mahalanobis distance of a point to a cluster: sqrt((x-mu)^T Sigma^-1 (x-mu)). Takes the cluster spread into account.""",
+"""cluster = np.diag([5, 0.5]) @ np.random.randn(2, 500)
+print(ml.Mahalanobis(np.array([[5, 0], [0, 5.]]), cluster).round(2))   # (5,0) close, (0,5) far"""),
+'CircleInHighD': ("""Points on a circle embedded in R^d (Week 6 exercise).""",
 """M = ml.CircleInHighD(100, 50)
-ml.Plot2D(ml.Recover(M, 2), 'R^50 -> 2D çember')"""),
-'PlanePoints': ("""3D'de v1, v2'nin gerdiği düzlemde N nokta + gürültü (Week 3 alıştırması).""",
+ml.Plot2D(ml.Recover(M, 2), 'R^50 -> 2D circle')"""),
+'PlanePoints': ("""N points on the plane spanned by v1, v2 in 3D + noise (Week 3 exercise).""",
 """P = ml.PlanePoints(100, [1, 0, 0], [0, 1, 1], noise=0.05)
 print(P.shape, np.linalg.svd(P, compute_uv=False).round(2))"""),
 # ---------------------------------------------------------------- cur
-'CURExact': ("""Kayıpsız CUR (düşük rank): r sütun (C), r satır (R), kesişim W; M = C W^-1 R.
-Çıktı: (M_hat, C, W, R, seçilen sütunlar, seçilen satırlar).""",
+'CURExact': ("""Lossless CUR (low rank): r columns (C), r rows (R), intersection W; M = C W^-1 R.
+Output: (M_hat, C, W, R, chosen columns, chosen rows).""",
 """M = ml.RandomRankMatrix(5, 7, 2)
 Mh, C, W, R, cols, rows = ml.CURExact(M)
 print(cols, rows, np.allclose(Mh, M))"""),
-'CUR': ("""Klasik CUR: r sütun + r satır (norm karesiyle orantılı olasılık), U = pinv(W). Çıktının rank'i r.""",
+'CUR': ("""Classical CUR: r columns + r rows (probability ~ squared norm), U = pinv(W). Output has rank r.""",
 """M = np.random.rand(20, 1000)
 print(np.linalg.matrix_rank(ml.CUR(M, 5)))"""),
-'CUR536': ("""Gürültülü veri için örneklemeli CUR: f*k sütun ve satır, W'nin rank-k pseudo-inverse'i. Rank tam k.
-f büyüdükçe SVD sonucuna yaklaşır.""",
+'CUR536': ("""Oversampled CUR for noisy data: f*k columns and rows, rank-k pseudo-inverse of W. Output rank is exactly k.
+Larger f -> closer to the SVD result.""",
 """M = ml.RandomRankMatrix(100, 1000, 5); Mn = M + np.random.randn(100, 1000)
 print(round(np.linalg.norm(M - ml.CUR536(Mn, 5)), 1), round(np.linalg.norm(M - Mn), 1))"""),
-'CURFill': ("""Eksik verileri CUR ile doldurur (Week 8 quiz: bozuk sensör). missing: [(satır, sütun), ...] (0 tabanlı)
-ya da True=eksik maskesi; r = matrisin rank'i. Çıktı: (doldurulmuş, tam tahmin, kullanılan satırlar, sütunlar).""",
+'CURFill': ("""Fills missing entries with CUR (Week 8 quiz: failed sensor). missing: [(row, col), ...] (0-based)
+or a boolean mask (True = missing); r = rank of the matrix. Output: (filled, full estimate, rows used, columns used).""",
 """M = np.array([[30, 24, 36, 39, 18], [8, 6, 9, 9, 4], [14, 12, 18, 21, 10], [46, 34, 0, 0, 0]], float)
-dolu, tahmin, satirlar, sutunlar = ml.CURFill(M, [(3, 2), (3, 3), (3, 4)], r=2)
-print(dolu[3])                  # [46. 34. 51. 50. 22.]"""),
-'SVD536': ("""Gürültülü matrisi temizler: rank'i Gavish-Donoho eşiğiyle tahmin eder, o rank'te keser.""",
+filled, est, rows, cols = ml.CURFill(M, [(3, 2), (3, 3), (3, 4)], r=2)
+print(filled[3])                # [46. 34. 51. 50. 22.]"""),
+'SVD536': ("""Denoises a matrix: estimates the rank with the Gavish-Donoho threshold and truncates the SVD there.""",
 """M = ml.RandomRankMatrix(100, 1000, 5); Mn = M + np.random.randn(100, 1000)
-print(round(np.linalg.norm(M - ml.SVD536(Mn)), 1), 'vs gürültülü', round(np.linalg.norm(M - Mn), 1))"""),
-# ---------------------------------------------------------------- yazi
-'ReadText': ("""'Düzleme indir ve yazıyı oku' sorusu: rank / sıfır uzayı boyutunu yazar, 4 yönü çizer (biri düzgün okunur).""",
+print(round(np.linalg.norm(M - ml.SVD536(Mn)), 1), 'vs noisy', round(np.linalg.norm(M - Mn), 1))"""),
+# ---------------------------------------------------------------- text
+'ReadText': ("""'Project this down to a plane and read the text': prints rank / null space dims, plots 4 orientations (one reads normally).""",
 """M = ml.LoadNpy('https://github.com/bugrakoku/data4all/raw/refs/heads/main/test03.npy')
 P = ml.ReadText(M)              # 'lahana'"""),
-'ToPlane': ("""Yüksek boyutlu ama aslında 2D veriyi 2 x n koordinata indirir: ortalama çıkar + SVD + piksel ızgarasıyla düzelt.""",
+'ToPlane': ("""High-D data that is really 2D -> 2 x n coordinates: remove the mean + SVD + level it with the pixel grid.""",
 """T = np.array([[0, 1, 2, 3, 0, 0], [0, 0, 0, 0, 1, 2.]])
 P = ml.ToPlane(ml.Lift(T, 8)[0])
 print(P.round(2))"""),
-'GridAngle': ("""Piksel ızgaralı 2D verinin dönme açısı (90 derece modunda, radyan).""",
+'GridAngle': ("""Rotation of 2D pixel-grid data (modulo 90 degrees, radians).""",
 """t = np.radians(20); R = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
 G = np.array([[x, y] for x in range(5) for y in range(3)], float).T
 print(round(np.degrees(ml.GridAngle(R @ G)), 2))     # 20"""),
-'Lift': ("""Veriyi bozmadan (italik olmadan) d boyuta taşır. method='orth' ya da 'householder'; shift = rastgele kaydırma;
-NoiseLevel = gürültü. Çıktı: (Xd, B), Xd = B X (+ kaydırma + gürültü).""",
+'Lift': ("""Moves data to d dimensions without distortion (no italic). method='orth' or 'householder'; shift = random offset;
+NoiseLevel = noise. Output: (Xd, B), Xd = B X (+ offset + noise).""",
 """X = np.random.randn(2, 50)
 Xd, B = ml.Lift(X, 10, shift=10, NoiseLevel=0.01)
 print(Xd.shape, ml.IsOrthonormal(B))"""),
-'Recover': ("""Yükseltilmiş (kaydırılmış / gürültülü) veriyi k boyuta geri getirir: ortalama çıkar + SVD.
-Sonuç dönmüş / aynalanmış olabilir; Procrustes ile hizala.""",
+'Recover': ("""Brings lifted (shifted / noisy) data back to k dimensions: remove the mean + SVD.
+The result may be rotated / mirrored; align it with Procrustes.""",
 """D = np.diag([5, 1]) @ np.random.randn(2, 100)
 C = ml.Recover(ml.Lift(D, 10, shift=10)[0], 2)
 print(C.shape)"""),
-'Procrustes': ("""C'yi D'ye en iyi oturtan dönme/yansıma R (||R C - D|| en küçük). Çıktı: (hizalanmış, R, göreli hata).""",
+'Procrustes': ("""The rotation / reflection R that best fits C onto D (minimizes ||R C - D||). Output: (aligned, R, relative error).""",
 """D = np.diag([5, 1]) @ np.random.randn(2, 100)
 C = ml.Recover(ml.Lift(D, 10, shift=10)[0], 2)
-A, R, hata = ml.Procrustes(C, D)
-print(round(hata, 6), 'det(R) =', round(np.linalg.det(R), 3))"""),
-'MapCheck': ("""Geri gelen yazı sadece dönmüş mü yoksa italik (eğik) mi? 2x2 haritanın tekil değerleri [1, 1] ise sadece dönme.
-Çıktı: (harita, tekil değerler, eksenler arası açı, dönme açısı).""",
+A, R, err = ml.Procrustes(C, D)
+print(round(err, 6), 'det(R) =', round(np.linalg.det(R), 3))"""),
+'MapCheck': ("""Is the recovered text only rotated, or italic (sheared)? Singular values of the 2x2 map = [1, 1] -> pure rotation.
+Output: (map, singular values, angle between mapped axes, rotation angle).""",
 """T = np.random.randn(3, 200); T[2] = 0
 for L in [ml.orth(np.random.randn(7, 3)), np.random.randn(7, 3)]:
     print(ml.MapCheck(T, ml.Recover(L @ T, 2))[1].round(3))"""),
-# ---------------------------------------------------------------- graf
-'AdjFromEdges': ("""Kenar listesinden komşuluk matrisi A (yönsüz, ağırlıklı). Kenar: (a, b) ya da (a, b, ağırlık).
-Çıktı: (A, isim -> indeks sözlüğü).""",
+# ---------------------------------------------------------------- graph
+'AdjFromEdges': ("""Adjacency matrix A from an edge list (undirected, weighted). Edge: (a, b) or (a, b, weight).
+Output: (A, name -> index dict).""",
 """A, idx = ml.AdjFromEdges([('A', 'B', 2), ('B', 'C', 1)], ['A', 'B', 'C'])
 ml.Show(A, 'A', rows=list('ABC'), cols=list('ABC'))"""),
-'DegreeMatrix': ("""Derece matrisi D: köşegende A'nın satır toplamları.""",
+'DegreeMatrix': ("""Degree matrix D: row sums of A on the diagonal.""",
 """A, _ = ml.AdjFromEdges([('A', 'B'), ('B', 'C')], list('ABC'))
 print(ml.DegreeMatrix(A))"""),
-'IncidenceMatrix': ("""Incidence matrisi B (kenar x düğüm): başlangıç -1, bitiş +1. Ağırlıksız grafta L = B^T B.""",
+'IncidenceMatrix': ("""Incidence matrix B (edges x vertices): -1 at the start, +1 at the end. For an unweighted graph L = B^T B.""",
 """B = ml.IncidenceMatrix([('A', 'B'), ('B', 'C')], list('ABC'))
 print(B); print(B.T @ B)"""),
-'Laplacian': ("""Graf Laplasyanı L = D - A (satır toplamları 0). normalized=True: I - D^-1/2 A D^-1/2.""",
+'Laplacian': ("""Graph Laplacian L = D - A (rows sum to 0). normalized=True: I - D^-1/2 A D^-1/2.""",
 """A, _ = ml.AdjFromEdges([('A', 'B', 1), ('B', 'E', 1), ('D', 'C', 1)], list('ABCDE'))
 ml.Show(ml.Laplacian(A), 'L', rows=list('ABCDE'), cols=list('ABCDE'))"""),
-'CountComponents': ("""L'nin sıfır özdeğer sayısı = bağlı alt graf sayısı.""",
+'CountComponents': ("""Number of zero eigenvalues of L = number of connected sub-graphs.""",
 """A, _ = ml.AdjFromEdges([('A', 'B'), ('B', 'E'), ('D', 'C')], list('ABCDE'))
 print(ml.CountComponents(ml.Laplacian(A)))         # 2"""),
-'Fiedler': ("""Fiedler vektörü (2. en küçük özdeğerin vektörü) ve işaretine göre iki grup. Çıktı: (f, grup, tüm özdeğerler).
-Küçük ikinci özdeğer = iki zayıf bağlı küme.""",
+'Fiedler': ("""Fiedler vector (eigenvector of the 2nd smallest eigenvalue) and the two groups by its sign. Output: (f, group, all eigenvalues).
+A small second eigenvalue = two weakly connected clusters.""",
 """edges = [('A', 'B', 3.7), ('B', 'E', 1.9), ('D', 'C', 2.0), ('D', 'B', 0.01), ('C', 'A', 0.03)]
 A, idx = ml.AdjFromEdges(edges, list('ABCDE'))
-f, grup, ev = ml.Fiedler(ml.Laplacian(A))
-print(ev.round(4), [c for c in 'ABCDE' if grup[idx[c]]])"""),
-'CutEdges': ("""Fiedler gruplarına göre iki ucu farklı grupta olan kenarlar = kesilecek kenarlar.""",
+f, group, ev = ml.Fiedler(ml.Laplacian(A))
+print(ev.round(4), [c for c in 'ABCDE' if group[idx[c]]])"""),
+'CutEdges': ("""Edges whose ends fall into different Fiedler groups = the edges to cut.""",
 """edges = [('A', 'B', 3.7), ('B', 'E', 1.9), ('D', 'C', 2.0), ('D', 'B', 0.01), ('C', 'A', 0.03)]
 A, idx = ml.AdjFromEdges(edges, list('ABCDE'))
-f, grup, ev = ml.Fiedler(ml.Laplacian(A))
-print(ml.CutEdges(edges, idx, grup))     # [('D','B',0.01), ('C','A',0.03)]"""),
-'ConnectedGroups': ("""Bağlı bileşenler (BFS ile, özdeğersiz). Çıktı: (etiketler, grup sayısı).""",
+f, group, ev = ml.Fiedler(ml.Laplacian(A))
+print(ml.CutEdges(edges, idx, group))     # [('D','B',0.01), ('C','A',0.03)]"""),
+'ConnectedGroups': ("""Connected components (breadth-first search, no eigenvalues). Output: (labels, number of groups).""",
 """X = np.hstack([np.random.rand(2, 20), np.random.rand(2, 20) + 5])
 lab, g = ml.ConnectedGroups(ml.SimilarityGraph(X, eps=1.0))
 print(g)"""),
-'Sigmoid': ("""Yumuşak anahtar 1/(1+exp(-k(x-x0))): x0 geçiş yeri, k hız, reverse=True ters (yakın=1, uzak=0).
-Benzerlik fonksiyonu f_s(mesafe) olarak kullanılır.""",
+'Sigmoid': ("""Smooth switch 1 / (1 + exp(-k (x - x0))): x0 = where it switches, k = how fast, reverse=True flips it
+(close = 1, far = 0). Used as a similarity function f_s(distance).""",
 """print(ml.Sigmoid([0, 5, 10], x0=5, k=2).round(3), ml.Sigmoid([0, 5, 10], x0=5, k=2, reverse=True).round(3))"""),
-'PairDist2': ("""Sütunlar arası kare mesafeler (n x n).""",
+'PairDist2': ("""Squared distances between columns (n x n).""",
 """print(ml.PairDist2(np.array([[0, 3], [0, 4.]])))     # [[0 25] [25 0]]"""),
-'SimilarityMatrix': ("""Benzerlik matrisi: 'gauss' exp(-d^2/2sigma^2), 'sigmoid' (ters sigmoid), 'cos' (|kosinüs|).""",
+'SimilarityMatrix': ("""Similarity matrix: 'gauss' exp(-d^2 / 2 sigma^2), 'sigmoid' (reversed sigmoid), 'cos' (|cosine|).""",
 """X = np.hstack([np.random.randn(2, 5), np.random.randn(2, 5) + 8])
 ml.Show(ml.SimilarityMatrix(X, 'gauss'), 'S', maxc=10)"""),
-'SimilarityGraph': ("""Noktalardan komşuluk: sigma= (Gauss), eps= (yarıçap içinde 1), knn= (k en yakın komşu). Birini seç.""",
+'SimilarityGraph': ("""Adjacency from points: sigma= (Gaussian), eps= (1 within radius), knn= (k nearest neighbours). Pick one.""",
 """X = np.random.randn(2, 30)
 print(ml.SimilarityGraph(X, knn=5).sum(axis=1)[:5])"""),
-'IdealSimilarity': ("""Sıralı veri için ideal (blok köşegen) benzerlik matrisi, küme boyutlarından.""",
+'IdealSimilarity': ("""Ideal (block diagonal) similarity matrix of sorted data, from the cluster sizes.""",
 """print(ml.IdealSimilarity([3, 2]))"""),
-'SIM': ("""Shape Interaction Matrix Q = V_r V_r^T (|.|). Farklı (bağımsız) alt uzaylardaki noktalar için Q_ij = 0. Çıktı: (Q, r).""",
+'SIM': ("""Shape Interaction Matrix Q = V_r V_r^T (absolute value). Q_ij = 0 for points on different (independent) subspaces. Output: (Q, r).""",
 """M = np.hstack([np.array([[1], [2.]]) @ np.random.randn(1, 5), np.array([[2], [-1.]]) @ np.random.randn(1, 5)])
 Q, r = ml.SIM(M)
 ml.Show(Q, 'SIM', maxc=10)"""),
-'SubspaceClustering': ("""Orijinden geçen K alt uzaydan (ör. 2 doğru) gelen noktaları ayırır: SIM + spektral kümeleme.
-Temiz / çok az gürültülü veride güvenilir.""",
+'SubspaceClustering': ("""Separates points from K subspaces through the origin (e.g. 2 lines): SIM + spectral clustering.
+Reliable on clean / very low-noise data.""",
 """L1 = np.array([[1], [2.]]) @ np.random.randn(1, 40); L2 = np.array([[2], [1.]]) @ np.random.randn(1, 40)
 M = np.hstack([L1, L2])
 lab = ml.SubspaceClustering(M, 2)
 print(lab[:5], lab[-5:])"""),
-# ---------------------------------------------------------------- kume
-'KMeansTrace': ("""k-means, başlangıç merkezleri ELLE verilir (d x K); her iterasyonun merkezlerini döndürür (iz sürme soruları).
-Çıktı: (etiketler, son merkezler, merkez geçmişi listesi).""",
+# ---------------------------------------------------------------- cluster
+'KMeansTrace': ("""k-means with initial centers GIVEN (d x K); returns the centers of every iteration (hand-tracing questions).
+Output: (labels, final centers, list of center history).""",
 """X = np.array([[1, 2, 8, 9, 1], [1, 1, 8, 9, 2.]])
-lab, C, gecmis = ml.KMeansTrace(X, X[:, [0, 1]])
-for i, Ci in enumerate(gecmis): print('iterasyon', i, Ci.T.round(2).tolist())
-print('etiketler', lab)"""),
-'KMeans536': ("""k-means (elle yazılmış, n_init rastgele başlangıç, en düşük toplam mesafe kazanır). Çıktı: (etiketler, merkezler, inertia).""",
+lab, C, hist = ml.KMeansTrace(X, X[:, [0, 1]])
+for i, Ci in enumerate(hist): print('iteration', i, Ci.T.round(2).tolist())
+print('labels', lab)"""),
+'KMeans536': ("""k-means written by hand (n_init random starts, lowest total distance wins). Output: (labels, centers, inertia).""",
 """X = np.hstack([np.random.randn(2, 30), np.random.randn(2, 30) + 8])
 lab, C, inertia = ml.KMeans536(X, 2)
 print(np.bincount(lab), C.round(2))"""),
-'KNN': ("""k en yakın komşu sınıflandırma: yeni noktaya en yakın k eğitim noktasının çoğunluk etiketi.""",
+'KNN': ("""k-nearest-neighbour classification: majority label of the k closest training points.""",
 """X = np.array([[0, 1, 0, 8, 9, 8], [0, 0, 1, 8, 8, 9.]]); y = [0, 0, 0, 1, 1, 1]
 print(ml.KNN(X, y, np.array([[1, 7], [1, 7.]]), k=3))     # [0 1]"""),
-'Agglomerative': ("""Hiyerarşik kümeleme: linkage 'single' (en yakın), 'complete' (en uzak), 'average', 'ward'.
-Çıktı: (K küme etiketleri, birleşme geçmişi [(küme_a, küme_b, mesafe, yeni boyut), ...]). Noktalar 0'dan numaralı.""",
+'Agglomerative': ("""Hierarchical clustering: linkage 'single' (closest), 'complete' (farthest), 'average', 'ward'.
+Output: (labels for K clusters, merge history [(cluster_a, cluster_b, distance, new size), ...]). Points are numbered from 0.""",
 """X = np.array([[0, 1, 5, 6, 12], [0, 0, 0, 1, 0.]])
-lab, gecmis = ml.Agglomerative(X, K=2, linkage='complete')
-print(lab); [print(g) for g in gecmis]"""),
-'Dendrogram': ("""Dendrogram çizer (scipy). labels ile nokta isimleri verilebilir.""",
+lab, hist = ml.Agglomerative(X, K=2, linkage='complete')
+print(lab); [print(h) for h in hist]"""),
+'Dendrogram': ("""Plots a dendrogram (scipy); labels gives the point names.""",
 """X = np.array([[0, 1, 5, 6, 12], [0, 0, 0, 1, 0.]])
 Z = ml.Dendrogram(X, 'single', labels=['1', '2', '3', '4', '5'])"""),
-'DBSCAN536': ("""DBSCAN: R yarıçap, n_min komşu sayısı. Çekirdek noktalardan küme büyür, kalanlar en yakın çekirdeğe katılır,
-hiç çekirdek komşusu olmayan aykırı (-1). Çıktı: (etiketler, çekirdek maskesi).""",
+'DBSCAN536': ("""DBSCAN: radius R, neighbour count n_min. Clusters grow from core points, the rest join the nearest core point,
+points with no core neighbour are outliers (-1). Output: (labels, core mask).""",
 """X = np.hstack([np.random.randn(2, 30), np.random.randn(2, 30) + 8, [[20], [20]]])
 lab, core = ml.DBSCAN536(X, R=2.0, n_min=4)
-print('küme:', len(set(lab[lab >= 0])), 'aykırı:', np.sum(lab == -1))"""),
-'SpectralClustering': ("""Spektral kümeleme. Noktalar X ya da hazır komşuluk A=... verilir; K=None ise özdeğer boşluğundan bulunur.
-Çıktı: (etiketler, K, özdeğerler).""",
+print('clusters:', len(set(lab[lab >= 0])), 'outliers:', np.sum(lab == -1))"""),
+'SpectralClustering': ("""Spectral clustering. Give points X or a ready adjacency A=...; K=None finds K from the eigenvalue gap.
+Output: (labels, K, eigenvalues).""",
 """X = np.hstack([np.random.randn(2, 40), np.random.randn(2, 40) + [[9], [0]], np.random.randn(2, 40) + [[4], [8]]])
 lab, K, ev = ml.SpectralClustering(X)
 print('K =', K, np.bincount(lab))"""),
-'MatchLabels': ("""Tahmin edilen küme numaralarını gerçek etiketlerle eşleştirir (metrik hesaplamadan önce).""",
+'MatchLabels': ("""Renames predicted cluster ids to match the true labels (before computing metrics).""",
 """print(ml.MatchLabels([0, 0, 1, 1], [1, 1, 0, 0]))     # [0 0 1 1]"""),
-'ConfusionMetrics': ("""İkili karışıklık matrisi [[TP, FN], [FP, TN]] + accuracy, precision, recall, F1.""",
+'ConfusionMetrics': ("""Binary confusion matrix [[TP, FN], [FP, TN]] + accuracy, precision, recall, F1.""",
 """print(ml.ConfusionMetrics([1, 1, 0, 0, 1, 0], [1, 0, 0, 1, 1, 0]))"""),
-'MetricsFromCounts': ("""Sayılardan metrikler: accuracy=(TP+TN)/toplam, precision=TP/(TP+FP), recall=TP/(TP+FN), F1.""",
+'MetricsFromCounts': ("""Metrics from counts: accuracy = (TP+TN)/total, precision = TP/(TP+FP), recall = TP/(TP+FN), F1.""",
 """print(ml.MetricsFromCounts(TP=50, FN=10, FP=5, TN=35))"""),
 # ---------------------------------------------------------------- ransac
-'RansacN': ("""RANSAC deneme sayısı N = log(1-p) / log(1-(1-e)^s). p: istenen başarı olasılığı, e: aykırı oranı, s: model için nokta sayısı
-(doğru 2, düzlem 3).""",
+'RansacN': ("""Number of RANSAC trials N = log(1-p) / log(1-(1-e)^s). p: desired success probability, e: outlier ratio,
+s: points per model (line 2, plane 3).""",
 """print(ml.RansacN(p=0.999, e=0.15, s=2))"""),
-'Ransac': ("""Genel RANSAC: fit(Xs) model döndürür, dist(model, X) mesafe döndürür. Çıktı: (model, inlier maskesi).""",
+'Ransac': ("""Generic RANSAC: fit(Xs) returns a model, dist(model, X) returns distances. Output: (model, inlier mask).""",
 """t = np.linspace(0, 10, 60)
 X = np.hstack([np.vstack([t, 3 * t - 2]), np.random.rand(2, 15) * 30])
-fit = lambda P: np.polyfit(P[0], P[1], 1)                    # (eğim, kesen)
+fit = lambda P: np.polyfit(P[0], P[1], 1)                    # (slope, intercept)
 dist = lambda m, P: np.abs(np.polyval(m, P[0]) - P[1])
 model, inl = ml.Ransac(X, s=2, fit=fit, dist=dist, thr=0.5)
 print(model.round(3), inl.sum())"""),
-'FitLine': ("""2D noktalara SVD ile doğru (toplam en küçük kareler). Çıktı: (yön, doğru üzerinde nokta, normal).""",
+'FitLine': ("""Line through 2D points with SVD (total least squares). Output: (direction, point on line, normal).""",
 """t = np.linspace(0, 5, 20); P = np.vstack([t, 2 * t + 1])
 u, c, nrm = ml.FitLine(P)
-print('eğim =', round(u[1] / u[0], 3))"""),
-'FitPlane': ("""3D noktalara SVD ile düzlem: normal = en küçük tekil değerin sol vektörü. Mesafe = |n @ (p - c)|.
-Çıktı: (normal, düzlem üzerinde nokta, tekil değerler).""",
+print('slope =', round(u[1] / u[0], 3))"""),
+'FitPlane': ("""Plane through 3D points with SVD: normal = left singular vector of the smallest singular value. Distance = |n @ (p - c)|.
+Output: (normal, point on plane, singular values).""",
 """P = ml.PlanePoints(50, [1, 0, 0], [0, 1, 0])
 n, c, s = ml.FitPlane(P)
 print(n.round(3), s.round(3))"""),
-'RansacLine': ("""RANSAC ile 2D doğru: 2 rastgele nokta -> doğru -> inlier say -> en iyisini SVD ile yeniden uydur.
-Çıktı: (inlier maskesi, yön, nokta).""",
+'RansacLine': ("""RANSAC 2D line: 2 random points -> line -> count inliers -> refit the best with SVD.
+Output: (inlier mask, direction, point).""",
 """t = np.linspace(0, 10, 100)
 P = np.hstack([np.vstack([t, 2 * t + 1]) + 0.05 * np.random.randn(2, 100), np.random.rand(2, 20) * 20])
 inl, u, c = ml.RansacLine(P, thr=0.3)
-print('eğim', round(u[1] / u[0], 3), 'inlier', inl.sum())"""),
-'RansacPlane': ("""RANSAC ile 3D düzlem (3 nokta, çapraz çarpım). Çıktı: (inlier maskesi, normal, nokta).""",
+print('slope', round(u[1] / u[0], 3), 'inliers', inl.sum())"""),
+'RansacPlane': ("""RANSAC 3D plane (3 points, cross product). Output: (inlier mask, normal, point).""",
 """P = np.hstack([ml.PlanePoints(100, [1, 0, 0], [0, 1, 0], 0.01), np.random.randn(3, 20) * 5])
 inl, n, c = ml.RansacPlane(P, thr=0.1)
 print(n.round(3), inl.sum())"""),
-'ExtractPlanes': ("""Tekrarlı RANSAC: en büyük düzlemi bul, noktalarını çıkar, tekrarla. Çıktı: ([(noktalar, normal, nokta)], aykırılar).""",
+'ExtractPlanes': ("""Repeated RANSAC: find the biggest plane, remove its points, repeat. Output: ([(points, normal, point)], outliers).""",
 """from me536utils_getAroom import GetARoom
 Room = GetARoom(nWalls=4, addBottom=True, addTop=True, noiseMultiplier=1)[0]
 planes, out = ml.ExtractPlanes(Room)
 print([p[0].shape[1] for p in planes], out.shape[1])"""),
-'RoomEval': ("""Oda ödevi: duvarlar, taban/tavan, aykırılar, hacim, yüzey alanı (döndürülmüş odada da çalışır).
-Çok gürültülü odada eşiği elle ver: thr=20.""",
+'RoomEval': ("""Room assignment: walls, floor / ceiling, outliers, volume, surface area (works for rotated rooms too).
+For very noisy rooms give the threshold: thr=20.""",
 """from me536utils_getAroom import GetARoom
 Room = GetARoom(nWalls=5, addBottom=True, addTop=True, noiseMultiplier=1, outlierPercent=0.02, shuffleColumns=True)[0]
 Walls, TopBottom, Outliers, Volume, Area = ml.RoomEval(Room)
 print(len(Walls), len(TopBottom), Outliers.shape[1], f'{Volume:.4g}', f'{Area:.4g}')"""),
-# ---------------------------------------------------------------- arama
-'MakeGrid': ("""Maliyet ızgarası: hücreye girmenin maliyeti; walls = geçilmez hücreler; costs = özel maliyetler {(satır, sütun): maliyet}.
-Hücreler 1 tabanlı (satır, sütun), satır 1 en üstte.""",
+# ---------------------------------------------------------------- search
+'MakeGrid': ("""Cost grid: cost of entering each cell; walls = unpassable cells; costs = special costs {(row, col): cost}.
+Cells are 1-based (row, col), row 1 at the top.""",
 """G = ml.MakeGrid(5, 5, walls=[(2, 2), (3, 2)], costs={(4, 3): 2})
 ml.ShowGrid(G)"""),
-'ShowGrid': ("""Izgarayı yazdırır: # duvar, S başlangıç, G hedef, * yol, sayı = maliyet.""",
+'ShowGrid': ("""Prints the grid: # wall, S start, G goal, * path, number = cost.""",
 """G = ml.MakeGrid(3, 4, walls=[(2, 2)])
 r = ml.GridSearch(G, (3, 1), (1, 4), 'bfs')
 ml.ShowGrid(G, r['path'], (3, 1), (1, 4))"""),
-'GridNeighbors': ("""Bir hücrenin gidilebilir komşuları, hareket sırasıyla (varsayılan: 6'dan başlayıp saat yönünün tersine: aşağı, sağ, yukarı, sol).""",
+'GridNeighbors': ("""Reachable neighbours of a cell in move order (default: counter-clockwise from 6 o'clock: down, right, up, left).""",
 """G = ml.MakeGrid(5, 5)
 print(ml.GridNeighbors((4, 2), G))      # [(5,2), (4,3), (3,2), (4,1)]"""),
-'GridSearch': ("""Izgarada arama. method: 'bfs', 'dfs', 'dls' (limit=L), 'iddfs', 'ucs', 'greedy', 'astar'.
-h: 'manhattan' | 'euclid' | fonksiyon. Çıktı sözlüğü: 'path', 'cost', 'expanded' (açılma sırası), 'tree' (çocuk -> ebeveyn).
-Hareket sırası değişikse moves=ml.MOVES_CW12 ya da kendi listen [(dr, dc), ...].""",
+'GridSearch': ("""Grid search. method: 'bfs', 'dfs', 'dls' (limit=L), 'iddfs', 'ucs', 'greedy', 'astar'.
+h: 'manhattan' | 'euclid' | a function. Output dict: 'path', 'cost', 'expanded' (expansion order), 'tree' (child -> parent).
+Different move order: moves=ml.MOVES_CW12 or your own list [(dr, dc), ...].""",
 """G = ml.MakeGrid(5, 5, walls=[(2, 2), (3, 2), (3, 3), (2, 4)], costs={(4, 3): 3, (4, 4): 3})
 for m in ['bfs', 'dfs', 'ucs', 'astar']:
     r = ml.GridSearch(G, (4, 2), (1, 3), m)
-    print(m, 'maliyet', r['cost'], 'açılan', len(r['expanded']), r['path'])
-print('BFS açılma sırası:', ml.GridSearch(G, (4, 2), (1, 3), 'bfs')['expanded'])"""),
-'Dijkstra': ("""En kısa yollar (negatif ağırlık yok). Kenar: (a, b, w); directed=True yönlü. Çıktı: (mesafe, ebeveyn, yol(hedef) fonksiyonu).""",
+    print(m, 'cost', r['cost'], 'expanded', len(r['expanded']), r['path'])
+print('BFS expansion order:', ml.GridSearch(G, (4, 2), (1, 3), 'bfs')['expanded'])"""),
+'Dijkstra': ("""Shortest paths (no negative weights). Edge: (a, b, w); directed=True for directed. Output: (dist, parent, path(target) function).""",
 """E = [('A', 'B', 4), ('A', 'C', 2), ('B', 'C', 1), ('B', 'D', 5), ('C', 'D', 8), ('D', 'E', 2)]
-dist, par, yol = ml.Dijkstra(E, 'A')
-print(dist, yol('E'))"""),
-'BellmanFord': ("""Negatif ağırlıklı kenarlara izin veren en kısa yol (negatif döngü yok). Çıktı: (mesafe, ebeveyn, negatif döngü var mı).""",
+dist, par, path = ml.Dijkstra(E, 'A')
+print(dist, path('E'))"""),
+'BellmanFord': ("""Shortest paths allowing negative edges (no negative cycle). Output: (dist, parent, has negative cycle).""",
 """print(ml.BellmanFord([('a', 'b', 4), ('a', 'c', 5), ('c', 'b', -3), ('b', 'd', 2)], 'a'))"""),
-'FloydWarshall': ("""Tüm düğüm çiftleri arası en kısa mesafe matrisi. Çıktı: (D, düğüm sırası).""",
-"""D, sira = ml.FloydWarshall([('A', 'B', 4), ('B', 'C', 1), ('A', 'C', 7)])
-ml.Show(D, 'D', rows=sira, cols=sira)"""),
-'Prim': ("""Minimum kapsayan ağaç, start düğümünden büyüyerek (her adımda ağaçtan çıkan en ucuz kenar). Çıktı: (kenarlar, toplam).""",
+'FloydWarshall': ("""Shortest distance between every pair of nodes. Output: (D, node order).""",
+"""D, order = ml.FloydWarshall([('A', 'B', 4), ('B', 'C', 1), ('A', 'C', 7)])
+ml.Show(D, 'D', rows=order, cols=order)"""),
+'Prim': ("""Minimum spanning tree grown from start (always the cheapest edge leaving the tree). Output: (edges, total cost).""",
 """E = [('A', 'B', 4), ('A', 'C', 2), ('B', 'C', 1), ('B', 'D', 5), ('C', 'D', 8)]
 print(ml.Prim(E, 'A'))"""),
-'Kruskal': ("""Minimum kapsayan ağaç: kenarları ucuzdan pahalıya sırala, döngü oluşturmayanı ekle. Çıktı: (kenarlar, toplam).""",
+'Kruskal': ("""Minimum spanning tree: sort edges cheapest first, add the ones that make no cycle. Output: (edges, total cost).""",
 """E = [('A', 'B', 4), ('A', 'C', 2), ('B', 'C', 1), ('B', 'D', 5), ('C', 'D', 8)]
 print(ml.Kruskal(E))"""),
-'Minimax': ("""Kazanç matrisi (satır = benim hamlem, sütun = rakip, + kazanç). Maximin: en kötü durumu en iyi olan satır.
-probs = rakip olasılıkları verilirse beklenen kazanç da hesaplanır. Hamle numaraları 0 tabanlı.""",
+'Minimax': ("""Payoff matrix (rows = my actions, columns = opponent, + = gain). Maximin: the row whose worst case is best.
+probs = opponent probabilities adds the expected payoff. Action numbers are 0-based.""",
 """P = [[5, -3, 9, -2], [4, -5, -1, 1], [4, 0, -2, -3]]
 print(ml.Minimax(P, probs=[0.4, 0.3, 0.2, 0.1]))"""),
-# ---------------------------------------------------------------- odev
-'FaceOn': ("""Lost in Space ödevi: 6 yazıyı küpün yüzlerine yerleştirir (özyinelemeli). Çıktı: (RES 3 x n, yüz başına nokta sayıları).""",
+# ---------------------------------------------------------------- assignment
+'FaceOn': ("""Lost in Space assignment: puts 6 strings on the faces of a cube (recursive). Output: (RES 3 x n, points per face).""",
 """RES, SCount = ml.FaceOn(['Bir', 'Iki', 'Uc', 'Dort', 'Bes', 'Alti'], EdgeSize=5)
 print(RES.shape, SCount)"""),
-'LoseInHighD': ("""Yazıyı ya da matrisi ortonormal tabanla d boyuta taşır (+ gürültü). Çıktı: d x n.""",
+'LoseInHighD': ("""Moves a string or matrix to d dimensions with an orthonormal basis (+ noise). Output: d x n.""",
 """r = ml.LoseInHighD('Well hello', 25)
 print(r.shape, np.linalg.matrix_rank(r))"""),
-'Halo': ("""Yazı + çevresinde elips, d boyutta; h1,h2 yönlerine izdüşüm elipsi, d1,d2 yazıyı verir (0 tabanlı, hepsi > 1, ardışık değil).""",
+'Halo': ("""Text + an ellipse around it in d dims; projecting on h1, h2 gives the ellipse, d1, d2 the text (0-based, all > 1, none adjacent).""",
 """RES, (h1, h2, d1, d2) = ml.Halo('Almost Over', 33)
 U, s, Vt = np.linalg.svd(RES, full_matrices=False)
 ml.Plot2D(np.hstack([U[:, [h1, h2]].T @ RES, U[:, [d1, d2]].T @ RES]), f'h={h1},{h2} d={d1},{d2}')"""),
-'SortPoints': ("""Harfleri kümeleyip sıralar (döndürülmüş, ölçeklenmiş, gürültülü, karışık metin). K=-1 ise harf sayısını kendi bulur.
-Çıktı: (sıralı matris, harf başına nokta sayıları).""",
+'SortPoints': ("""Clusters and sorts letters (rotated, scaled, noisy, shuffled text). K=-1 finds the number of letters itself.
+Output: (sorted matrix, points per letter).""",
 """from bug_numpy_utils import text2mat
 T, Tnum = text2mat('ahanda boyle')
 V = ml.orth(np.random.rand(2, 2)) @ (T[:2] + 0.3 * np.random.randn(2, T.shape[1]))
 V = V[:, np.random.permutation(V.shape[1])]
 Ms, num = ml.SortPoints(V, len(Tnum))
-print(num == Tnum or num == Tnum[::-1]); ml.ColorizeChars(Ms, num, 'harfler')"""),
-'ColorizeChars': ("""2 x n noktaları çizer; Mnum verilirse ardışık grupları farklı renkte gösterir.""",
-"""ml.ColorizeChars(np.random.randn(2, 40), [20, 20], 'iki renk')"""),
+print(num == Tnum or num == Tnum[::-1]); ml.ColorizeChars(Ms, num, 'letters')"""),
+'ColorizeChars': ("""Plots 2 x n points; with Mnum consecutive groups get different colors.""",
+"""ml.ColorizeChars(np.random.randn(2, 40), [20, 20], 'two colors')"""),
 }
 
 
 def Guide(topic=None):
-    '''Prints the Turkish usage guide (ml.Guide()) or one topic with all its examples (ml.Guide('graf')).'''
+    '''Prints the usage guide (ml.Guide()) or one topic with all its examples (ml.Guide('graph')).'''
     if topic is None:
         print(_GUIDE_INTRO)
         return
-    key = topic.lower()
+    key = _TOPIC_ALIASES.get(topic.lower(), topic.lower())
     names = _GUIDE_TOPICS.get(key)
     if names is None:
-        print(f"Konu bulunamadı: {topic!r}. Konular: {', '.join(_GUIDE_TOPICS)}")
+        print(f"Unknown topic {topic!r}. Topics: {', '.join(_GUIDE_TOPICS)}")
         return
     print(f'========== {key} ==========')
     for n in names:
@@ -2711,15 +2714,15 @@ def Guide(topic=None):
 
 
 def Example(name, run=False):
-    '''Prints what a function does (Turkish) and a copy-paste example; run=True executes the example.'''
+    '''Prints what a function does and a copy-paste example; run=True also executes the example.'''
     if name not in _EXAMPLES:
-        print(f'{name!r} adında fonksiyon yok. Açıklamasında geçenler:')
+        print(f'No function named {name!r}. Functions mentioning it:')
         Find(name)
         return
     desc, code = _EXAMPLES[name]
     print(f'--- ml.{name}')
     print(desc.strip())
-    print('Örnek:')
+    print('Example:')
     print('    ' + code.strip().replace('\n', '\n    '))
     print()
     if run:
@@ -2734,7 +2737,7 @@ def Example(name, run=False):
 
 
 def Find(word):
-    '''Lists functions whose Turkish description, English docstring or name contains `word` (case-insensitive).'''
+    '''Lists functions whose name, guide description or docstring contains `word` (case-insensitive).'''
     w = word.lower()
     g = globals()
     found = []
@@ -2746,13 +2749,13 @@ def Find(word):
         first = _EXAMPLES[n][0].strip().split('\n')[0] if n in _EXAMPLES else (g[n].__doc__ or '').strip().split('\n')[0]
         print(f'  {n:26s} {first}')
     if not found:
-        print('Bulunamadı. ml.Guide() ile konulara bak.')
+        print('Nothing found. See ml.Guide() for the topics.')
     return found
 
 
 # ============================================================ index
 _TOPICS = [
-    ('Guide (Turkish)', ['Guide', 'Example', 'Find']),
+    ('Guide', ['Guide', 'Example', 'Find']),
     ('Display / data', ['Show', 'Plot2D', 'Plot3D', 'PlotSV', 'LoadNpy', 'ColorizeChars']),
     ('Week 3-4 vectors, bases, spaces', ['ChangeOfBasis', 'SolveInfo', 'Spaces', 'ProjMatrix', 'ProjectOnto',
         'Reflect', 'GramSchmidt', 'QRBasis', 'Householder', 'IsOrthonormal', 'OuterSum', 'Norms',
